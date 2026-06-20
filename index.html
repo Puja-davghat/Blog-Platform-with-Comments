@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inkwell — Professional Blogging, Services, & Courses Platform</title>
+  <meta name="description" content="Discover professional articles, enroll in blogging creation courses, request content writing services, and connect with a modern writer community.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  
+  <!-- Style Sheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="light-theme">
+  <!-- Background Decorative Ambient Gradient Blobs -->
+  <div class="bg-gradient-shapes" aria-hidden="true">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="header">
+    <div class="header-container">
+      <div class="logo" onclick="navigate('home')">
+        <i class="ti ti-notebook-active" aria-hidden="true"></i> Inkwell
+      </div>
+      
+      <!-- Nav Links -->
+      <nav class="nav-links" id="nav-links-desktop">
+        <span onclick="navigate('home')" class="nav-item" id="nav-home">Home</span>
+        <span onclick="navigate('blogs')" class="nav-item" id="nav-blogs">Blogs</span>
+        <span onclick="navigate('categories')" class="nav-item" id="nav-categories">Categories</span>
+        <span onclick="navigate('services')" class="nav-item" id="nav-services">Services</span>
+        <span onclick="navigate('courses')" class="nav-item" id="nav-courses">Courses</span>
+        <span onclick="navigate('about')" class="nav-item" id="nav-about">About Us</span>
+        <span onclick="navigate('contact')" class="nav-item" id="nav-contact">Contact</span>
+        <span onclick="navigate('feedback')" class="nav-item" id="nav-feedback">Feedback</span>
+      </nav>
+
+      <!-- Right Nav controls -->
+      <div class="header-right">
+        <!-- Theme Toggle -->
+        <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Reader Theme">
+          <i class="ti ti-sun" id="theme-icon"></i>
+        </button>
+        
+        <!-- Auth Links -->
+        <div id="nav-auth-ctas" style="display: flex; gap: 10px;">
+          <!-- Loaded dynamically: Sign In/Dashboard -->
+        </div>
+
+        <!-- Mobile menu toggle -->
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Mobile Menu">
+          <i class="ti ti-menu-2" id="mobile-menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation Menu -->
+    <div class="mobile-nav" id="mobile-nav">
+      <ul>
+        <li onclick="navigate('home'); toggleMobileMenu()">Home</li>
+        <li onclick="navigate('blogs'); toggleMobileMenu()">Blogs</li>
+        <li onclick="navigate('categories'); toggleMobileMenu()">Categories</li>
+        <li onclick="navigate('services'); toggleMobileMenu()">Services</li>
+        <li onclick="navigate('courses'); toggleMobileMenu()">Courses</li>
+        <li onclick="navigate('about'); toggleMobileMenu()">About Us</li>
+        <li onclick="navigate('contact'); toggleMobileMenu()">Contact</li>
+        <li onclick="navigate('feedback'); toggleMobileMenu()">Feedback</li>
+        <li id="mobile-auth-container" style="border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: 6px;"></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Active View Container -->
+  <main id="root">
+    <!-- Rendered dynamically by app.js -->
+  </main>
+
+  <!-- FLOATING INTERACTIVE AI CHATBOT -->
+  <div class="chatbot-container" id="chatbot-widget">
+    <button class="chatbot-toggle-btn" onclick="toggleChatbot()" aria-label="Open AI Assistant">
+      <i class="ti ti-brand-hipchat"></i>
+      <span class="chatbot-indicator"></span>
+    </button>
+    
+    <div class="chatbot-panel" id="chatbot-panel">
+      <div class="chatbot-header">
+        <div class="chatbot-title">
+          <i class="ti ti-sparkles"></i>
+          <div>
+            <h4>Inkwell Support AI</h4>
+            <p>Always active guides</p>
+          </div>
+        </div>
+        <button class="chatbot-close-btn" onclick="toggleChatbot()"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="chatbot-messages" id="chatbot-message-area">
+        <div class="chat-msg bot">
+          Welcome to Inkwell! I am your AI editorial guide. Ask me about our blogging courses, professional writing services, popular authors, or trending publications!
+        </div>
+      </div>
+      <div class="chatbot-input-container">
+        <input type="text" id="chatbot-input" placeholder="Ask about Courses, Services, Authors..." onkeydown="if(event.key==='Enter') sendChatMsg()">
+        <button onclick="sendChatMsg()"><i class="ti ti-send"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Back To Top Button -->
+  <button class="back-to-top" id="btn-back-to-top" onclick="scrollToTop()" aria-label="Scroll Back to Top">
+    <i class="ti ti-arrow-up"></i>
+  </button>
+
+  <!-- MODALS OVERLAYS FRAME -->
+  
+  <!-- 1. Course Enroll Modal -->
+  <div class="modal-overlay" id="modal-enroll" onclick="if(event.target.id === 'modal-enroll') closeEnrollModal();">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeEnrollModal()"><i class="ti ti-x"></i></button>
+      <h3 id="enroll-modal-title">Enroll in Course</h3>
+      <p style="font-size: 13.5px; color: var(--text-sub); margin-top: 4px; margin-bottom: 20px;">Fill out the registration form below to secure your seat. Our educators will email your access keys.</p>
+      
+      <div id="enroll-alert" class="feedback-success-alert" style="display:none"></div>
+      
+      <form onsubmit="handleEnrollSubmit(event)">
+        <input type="hidden" id="enroll-course-id">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="enroll-name" placeholder="John Doe" required>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="enroll-email" placeholder="you@domain.com" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="text" id="enroll-phone" placeholder="+91 98765 43210" required>
+        </div>
+        <button type="submit" class="btn btn-primary w100" style="justify-content:center; width:100%; margin-top: 10px;">Confirm Enrollment</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Share Modal -->
+  <div class="modal-overlay" id="modal-share" onclick="if(event.target.id === 'modal-share') closeShareModal();">
+    <div class="modal-box" style="max-width: 400px; text-align: center;">
+      <button class="modal-close" onclick="closeShareModal()"><i class="ti ti-x"></i></button>
+      <h3>Share Publication</h3>
+      <p style="font-size: 13.5px; color: var(--text-sub); margin-top: 6px; margin-bottom: 20px;">Share this article with your community networks.</p>
+      
+      <div class="share-social-grid">
+        <button class="share-btn twitter" onclick="copyShareLink()"><i class="ti ti-brand-twitter"></i> Twitter</button>
+        <button class="share-btn linkedin" onclick="copyShareLink()"><i class="ti ti-brand-linkedin"></i> LinkedIn</button>
+        <button class="share-btn whatsapp" onclick="copyShareLink()"><i class="ti ti-brand-whatsapp"></i> WhatsApp</button>
+      </div>
+
+      <div style="margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+        <button class="btn btn-sm w100" onclick="copyShareLink()" id="btn-copy-link">
+          <i class="ti ti-copy"></i> Copy Article Link
+        </button>
+        <span id="copy-status-txt" style="display:block; font-size:11px; color:var(--color-success); margin-top:8px;"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Forgot Password Modal -->
+  <div class="modal-overlay" id="modal-forgot" onclick="if(event.target.id === 'modal-forgot') closeForgotModal();">
+    <div class="modal-box" style="max-width: 420px;">
+      <button class="modal-close" onclick="closeForgotModal()"><i class="ti ti-x"></i></button>
+      <h3>Recover Password</h3>
+      <p style="font-size: 13.5px; color: var(--text-sub); margin-top: 6px; margin-bottom: 20px;">Enter your registered email address to receive password reset link.</p>
+      
+      <div id="forgot-alert" class="feedback-success-alert" style="display:none"></div>
+      
+      <form onsubmit="handleForgotSubmit(event)">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="forgot-email" placeholder="you@domain.com" required>
+        </div>
+        <button type="submit" class="btn btn-primary w100" style="justify-content:center; width:100%; margin-top:10px;">Send Recovery Email</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Glowing Feedback Success Modal -->
+  <div class="modal-overlay" id="modal-thankyou" onclick="if(event.target.id === 'modal-thankyou') closeThankYouModal();">
+    <div class="modal-box" style="max-width: 400px; text-align: center; padding: 3rem 2rem;">
+      <i class="ti ti-circle-check" style="font-size: 64px; color: var(--color-success); display: block; margin-bottom: 1rem;"></i>
+      <h3 style="font-family: var(--font-serif); font-size: 24px;">Thank You!</h3>
+      <p style="font-size: 14.5px; color: var(--text-sub); line-height: 1.5; margin-top: 10px; margin-bottom: 20px;">Your feedback has been recorded successfully. We value your suggestions to build a better Inkwell platform.</p>
+      <button class="btn btn-primary" onclick="closeThankYouModal()" style="padding: 10px 30px;">Close</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col footer-brand-col">
+        <h3>Inkwell</h3>
+        <p>A professional modern blog platform for sharing insights, learning blogging courses, requesting SEO services, and networking with authors.</p>
+        <div class="footer-socials" style="display: flex; gap: 10px; margin-top: 15px;">
+          <a href="#" aria-label="Twitter"><i class="ti ti-brand-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
+          <a href="#" aria-label="Github"><i class="ti ti-brand-github"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Core Categories</h4>
+        <ul id="footer-categories-list">
+          <!-- Populated by app.js -->
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Popular Authors</h4>
+        <ul id="footer-authors-list">
+          <!-- Populated by app.js -->
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 12px;">Get curated blogging updates in your inbox.</p>
+        <form class="footer-news-form" onsubmit="handleNewsletter(event)">
+          <input type="email" id="footer-nl-email" placeholder="your@email.com" required>
+          <button type="submit"><i class="ti ti-arrow-right"></i></button>
+        </form>
+        <div id="footer-nl-status" style="font-size:11px; margin-top:8px;"></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Inkwell Technologies & Publications. All Rights Reserved.</p>
+      <div class="footer-policies" style="display:flex; gap: 15px; margin-top: 10px; justify-content:center;">
+        <a href="#" onclick="alert('Privacy Policy template.')">Privacy Policy</a>
+        <a href="#" onclick="alert('Terms & Conditions template.')">Terms & Conditions</a>
+        <a href="#" onclick="alert('Cookie Settings template.')">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Client Script App -->
+  <script src="js/app.js"></script>
+</body>
+</html>
